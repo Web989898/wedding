@@ -1,0 +1,371 @@
+:root {
+    --gold: #D4AF37;
+    --dark-gold: #996515;
+    --white: #ffffff;
+    --black: #000000;
+    --red: #B30000; /* ពណ៌ក្រហមចាស់ */
+    --light-red: #d47f2b; /* ពណ៌ក្រហមស្រាល */
+    --overlay-dark: rgba(0, 0, 0, 0.55);
+}
+
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+}
+
+body, html {
+    width: 100%; 
+    height: 100%;
+    font-family: 'Hanuman', serif;
+    background-color: var(--black);
+    overflow: hidden; 
+}
+
+/* --------------------------------------
+   1. Intro Layer & Opening Button
+----------------------------------------- */
+#intro-layer {
+    position: fixed; 
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: #000; z-index: 9999; overflow: hidden;
+}
+
+.intro-vid {
+    width: 100%; height: 100%; object-fit: cover;
+    position: absolute; top: 0; left: 0; z-index: 1;
+}
+
+@media (min-width: 769px) { #intro-video-desktop { display: block; } #intro-video-mobile { display: none; } }
+@media (max-width: 768px) { #intro-video-mobile { display: block; } #intro-video-desktop { display: none; } }
+
+#action-container {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 100; text-align: center; width: 100%;
+}
+
+.envelope-icon {
+    font-size: 60px; margin-bottom: 20px;
+    filter: drop-shadow(0 0 10px var(--gold));
+    animation: bounce 2s infinite ease-in-out;
+}
+
+#open-btn {
+    background: linear-gradient(45deg, var(--dark-gold), var(--gold), var(--dark-gold));
+    color: white; border: 2px solid rgba(255, 255, 255, 0.5);
+    padding: 15px 45px; font-size: 20px; font-weight: bold;
+    border-radius: 50px; cursor: pointer;
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.6);
+    transition: transform 0.3s ease;
+}
+
+#open-btn:active { transform: scale(0.9); }
+
+@keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+
+/* --------------------------------------
+   2. Main Content & Snap Scroll
+----------------------------------------- */
+#main-content {
+    height: 100vh; overflow-y: scroll;
+    scroll-snap-type: y mandatory; display: none;
+}
+
+.screen-section {
+    width: 100%; height: 100vh; scroll-snap-align: start;
+    display: flex; flex-direction: column; justify-content: center;
+    align-items: center; padding: 20px; text-align: center;
+    background: var(--white); position: relative;
+}
+
+/* --------------------------------------
+   3. Hero Section
+----------------------------------------- */
+.hero { background: url('../images/pic2.jpg') center/cover no-repeat; color: var(--gold); }
+
+.hero .overlay { 
+    background: var(--overlay-dark); 
+    width: 100%; height: 100%; 
+    display: flex; flex-direction: column; 
+    justify-content: center; align-items: center;
+    border: 5px solid var(--gold);
+    border-radius: 15px;
+}
+
+.couple-names { 
+    font-family: 'Freehand', cursive; font-size: 3.5rem; 
+    color: var(--gold); text-shadow: 2px 2px 8px rgba(0,0,0,0.8);
+}
+
+.date { 
+    font-size: 1.5rem; color: var(--white); 
+    margin-top: 10px; border-top: 1px solid var(--gold); padding-top: 10px;
+}
+
+/* --------------------------------------
+   4. Photo Gallery
+----------------------------------------- */
+.section-title { color: var(--dark-gold); margin-bottom: 20px; font-size: 1.8rem; }
+
+.photo-grid {
+    display: flex; flex-wrap: wrap; justify-content: center; 
+    gap: 12px; padding: 10px; width: 100%; max-width: 600px; 
+}
+
+.photo-grid img {
+    width: calc(50% - 12px); min-width: 130px; height: 140px; 
+    object-fit: cover; border: 2px solid var(--gold);
+    border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease;
+}
+
+.photo-grid img:hover { transform: scale(1.05); }
+
+/* --------------------------------------
+   5. Program Section
+----------------------------------------- */
+.gold-text { color: var(--dark-gold); font-size: 2rem; margin-bottom: 5px; }
+.program-subtitle { color: var(--gold); font-weight: bold; margin-bottom: 20px; font-size: 1.1rem; }
+
+.info-card {
+    background: linear-gradient(145deg, #ffffff, #fffcf0);
+    padding: 30px 20px; border-radius: 20px; border: 2px solid var(--gold);
+    width: 95%; max-width: 500px; margin: 10px auto;
+    box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
+}
+
+.scrollable-card { max-height: 450px; overflow-y: auto; padding-right: 10px; }
+
+.schedule-item {
+    display: flex; align-items: flex-start; margin-bottom: 15px;
+    padding-bottom: 10px; border-bottom: 0.5px solid rgba(212, 175, 55, 0.3);
+    text-align: left;
+}
+
+.schedule-item .time {
+    min-width: 100px; color: var(--dark-gold); font-weight: bold;
+    font-size: 0.9rem; background: rgba(212, 175, 55, 0.1);
+    padding: 4px 8px; border-radius: 6px; margin-right: 15px;
+}
+
+.schedule-item .activity { color: #444; font-size: 0.95rem; line-height: 1.4; }
+
+.highlight-gold {
+    background: rgba(212, 175, 55, 0.15); border-radius: 10px;
+    padding: 10px; border: 1px dashed var(--gold);
+}
+
+/* --------------------------------------
+   6. Countdown & QR
+----------------------------------------- */
+#countdown { display: flex; gap: 10px; }
+.time-box { 
+    background: var(--gold); color: white; padding: 10px; 
+    border-radius: 8px; min-width: 65px; box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.qr-box img { width: 250px; border: 1px solid #ddd; padding: 5px; border-radius: 5px; }
+
+/* --------------------------------------
+   7. Thank You Section (Red & Gold)
+----------------------------------------- */
+.thank-you {
+    background: linear-gradient(135deg, var(--red), var(--light-red));
+    color: var(--white);
+    padding: 40px 20px;
+}
+
+.thank-you-text-kh {
+    font-size: 3.5rem; font-weight: bold; margin-bottom: 10px;
+    background: linear-gradient(45deg, var(--gold), #FFD700, var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(3px 3px 6px rgba(0, 0, 0, 0.5));
+}
+
+.thank-you-text-en {
+    font-family: 'Freehand', cursive; font-size: 2.5rem;
+    color: #FFD700; text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+    margin-bottom: 20px;
+}
+
+.thank-you-message-kh { font-size: 1.2rem; margin-bottom: 8px; }
+.thank-you-message-en { font-size: 1.1rem; opacity: 0.9; font-style: italic; }
+
+/* --------------------------------------
+   8. Responsive Adjustments
+----------------------------------------- */
+@media (max-width: 480px) {
+    .couple-names { font-size: 2.5rem; }
+    .date { font-size: 1.2rem; }
+    .photo-grid img { height: 120px; }
+    #open-btn { padding: 12px 35px; font-size: 18px; }
+    .thank-you-text-kh { font-size: 2.8rem; }
+    .thank-you-text-en { font-size: 2rem; }
+}
+
+/* Custom Scrollbar */
+.scrollable-card::-webkit-scrollbar { width: 5px; }
+.scrollable-card::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 10px; }
+
+/* --- Gold Bubbles Background Styles --- */
+.bubble-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 0; /* ឱ្យនៅខាងក្រោយ content */
+    pointer-events: none; /* កុំឱ្យរាំងស្ទះការចុចប៊ូតុង */
+}
+
+.bubble {
+    position: absolute;
+    bottom: -100px;
+    background: radial-gradient(circle at 30% 30%, rgba(236, 182, 5, 0.69), rgba(153, 101, 21, 0.1));
+    border: 1px solid rgba(223, 172, 4, 0.607);
+    border-radius: 50%;
+    animation: rise 15s infinite ease-in;
+}
+
+/* បង្កើតទំហំ និងទីតាំងខុសៗគ្នាសម្រាប់ពពុះនីមួយៗ */
+.bubble:nth-child(1) { width: 40px; height: 40px; left: 10%; animation-duration: 8s; }
+.bubble:nth-child(2) { width: 20px; height: 20px; left: 20%; animation-duration: 12s; animation-delay: 2s; }
+.bubble:nth-child(3) { width: 50px; height: 50px; left: 35%; animation-duration: 10s; animation-delay: 4s; }
+.bubble:nth-child(4) { width: 80px; height: 80px; left: 50%; animation-duration: 18s; animation-delay: 1s; }
+.bubble:nth-child(5) { width: 35px; height: 35px; left: 65%; animation-duration: 11s; animation-delay: 3s; }
+.bubble:nth-child(6) { width: 45px; height: 45px; left: 80%; animation-duration: 13s; animation-delay: 5s; }
+.bubble:nth-child(7) { width: 25px; height: 25px; left: 90%; animation-duration: 9s; animation-delay: 2s; }
+
+@keyframes rise {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 0;
+    }
+    20% {
+        opacity: 0.6;
+    }
+    100% {
+        transform: translateY(-120vh) scale(1.2);
+        opacity: 0;
+    }
+}
+
+/* កែសម្រួល Section ឱ្យ content នៅពីលើពពុះ */
+.screen-section > * {
+    z-index: 1; 
+}
+
+/* រចនារូបថតក្នុងរង្វង់ */
+.thank-you-photo {
+    width: 180px;  /* ទំហំរង្វង់ */
+    height: 180px;
+    margin: 20px auto;
+    border-radius: 50%;
+    position: relative;
+    padding: 5px; /* ចន្លោះសម្រាប់គែមមាស */
+    
+    /* បង្កើតគែមរង្វង់ជាពណ៌មាសដេញ (Gold Gradient Border) */
+    background: linear-gradient(45deg, #996515, #D4AF37, #F1D592, #D4AF37, #996515);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.thank-you-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* ប្រាកដថារូបថតមិនយារ */
+    border-radius: 50%;
+    border: 3px solid white; /* បន្ថែមគែមសខាងក្នុងបន្តិចឱ្យកាន់តែស្អាត */
+}
+
+/* បន្ថែមចលនាអណ្តែតតិចៗ (Optional) */
+.thank-you-photo {
+    animation: float 3s infinite ease-in-out;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* --------------------------------------
+   ការតុបតែងបន្ថែមសម្រាប់ Media Section
+----------------------------------------- */
+
+/* កំណត់ Background ឱ្យងងឹតបន្តិចក្នុងផ្នែក Media ដើម្បីឱ្យពពុះមាស និងវីដេអូមើលទៅច្បាស់ */
+.screen-section.media {
+    background-color: #ffffff; /* ពណ៌ខ្មៅងងឹតបែបប្រណីត */
+}
+
+/* រចនាប្រអប់វីដេអូ */
+.video-box {
+    width: 100%;
+    max-width: 500px;
+    margin-bottom: 30px;
+    border: 4px solid transparent;
+    border-radius: 15px;
+    /* បង្កើត Border ជាពណ៌មាសដេញ */
+    background-image: linear-gradient(var(--black), var(--black)), 
+                      linear-gradient(45deg, var(--dark-gold), var(--gold), #f1d592);
+    background-origin: border-box;
+    background-clip: content-box, border-box;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), 0 0 15px rgba(212, 175, 55, 0.3);
+    overflow: hidden;
+    z-index: 2;
+}
+
+.video-box video {
+    display: block;
+    border-radius: 10px;
+}
+
+/* រចនាផ្នែករូបភាព Gallery */
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    width: 100%;
+    max-width: 500px;
+    z-index: 2;
+}
+
+.photo-grid img {
+    width: 100% !important; /* បង្ខំឱ្យស្មើគ្នាក្នុង Grid */
+    height: 160px !important;
+    object-fit: cover;
+    border: 2px solid var(--gold);
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Animation ពេលយក Mouse ដាក់ពីលើរូប ឬប៉ះលើស្មាតហ្វូន */
+.photo-grid img:hover {
+    transform: scale(1.05) translateY(-5);
+    border-color: #f1d592;
+    box-shadow: 0 12px 25px rgba(212, 175, 55, 0.4);
+}
+
+/* រចនាអក្សរ "អនុស្សាវរីយ៍" ឱ្យកាន់តែច្បាស់ */
+.media .gold-text {
+    margin-bottom: 25px;
+    text-shadow: 2px 4px 10px rgba(240, 170, 170, 0.8);
+    background: linear-gradient(to bottom, #f1d592, var(--gold), var(--dark-gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* ការកែសម្រួលសម្រាប់ទូរស័ព្ទដៃតូចៗ */
+@media (max-width: 480px) {
+    .photo-grid {
+        gap: 10px;
+    }
+    .photo-grid img {
+        height: 130px !important;
+    }
+    .video-box {
+        max-width: 95%;
+    }
+}
